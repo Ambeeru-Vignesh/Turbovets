@@ -1,0 +1,89 @@
+
+> @turbovets/source@0.0.0 start:api
+> nx serve api
+
+
+ NX   Running target serve for project api and 2 tasks it depends on:
+
+
+
+> nx run data:build  [existing outputs match the cache, left as is]
+
+
+> nx run api:build  [local cache]
+
+[2m> [22mwebpack-cli build --node-env=production
+
+webpack compiled [1m[32msuccessfully[39m[22m (348af5fc4c3d4b5b)
+
+> nx run api:serve:development
+
+[0m[7m[1m[36m NX [39m[22m[27m[0m  [36mRunning target [1mbuild[22m for project api and [1m1[22m task it depends on:[39m
+[2m> [22m[2mnx run[22m data:build  [2m[existing outputs match the cache, left as is][22m
+[2m> [22m[2mnx run[22m api:build:development  [2m[local cache][22m
+[2m> [22mwebpack-cli build --node-env=development
+webpack compiled [1m[32msuccessfully[39m[22m (348af5fc4c3d4b5b)
+[0m[7m[1m[32m NX [39m[22m[27m[0m  [32mSuccessfully ran target [1mbuild[22m for project api and [1m1[22m task it depends on[39m
+[2mNx read the output from the cache instead of running the command for 2 out of 2 tasks.[22m
+[1m[31mStarting inspector on localhost:9229 failed: address already in use[39m[22m
+[1m[31m[39m[22m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +22ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +29ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSeedModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTasksModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api}:[39m[38;5;3m +18ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api, GET} route[39m[38;5;3m +4ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuditController {/api/audit-log}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/audit-log, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTasksController {/api/tasks}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/tasks, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/tasks, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/tasks/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/tasks/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/tasks/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSeedController {/api/seed}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/seed, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 34272  - [39m01/07/2026, 3:23:47 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +2ms[39m
+[1m[31m[31m[Nest] 34272  - [39m[31m01/07/2026, 3:23:47 PM [31m  ERROR[39m[31m [38;5;3m[NestApplication] [39m[31m[31mError: listen EADDRINUSE: address already in use :::3000[39m[31m[38;5;3m +2ms[39m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31mError: listen EADDRINUSE: address already in use :::3000[39m[22m
+[1m[31m    at Server.setupListenHandle [as _listen2] (node:net:1940:16)[39m[22m
+[1m[31m    at listenInCluster (node:net:1997:12)[39m[22m
+[1m[31m    at Server.listen (node:net:2102:7)[39m[22m
+[1m[31m    at ExpressAdapter.listen (C:\Turbovets\turbovets\node_modules\@nestjs\platform-express\adapters\express-adapter.js:127:32)[39m[22m
+[1m[31m    at C:\Turbovets\turbovets\node_modules\@nestjs\core\nest-application.js:188:30[39m[22m
+[1m[31m    at new Promise (<anonymous>)[39m[22m
+[1m[31m    at NestApplication.listen (C:\Turbovets\turbovets\node_modules\@nestjs\core\nest-application.js:178:16)[39m[22m
+[1m[31m    at bootstrap (C:\Turbovets\turbovets\apps\api\src\main.ts:28:3)[39m[22m
+[1m[31m[39m[22m
+[7m[1m[36m NX [39m[22m[27m [1mProcess exited with code 1, waiting for changes to restart...[22m
+[1m[31mWatch error: Daemon closed the connection[39m[22m
+Task "api:serve:development" is continuous but exited with code 1
+
+
+
+ NX   Successfully ran target serve for project api and 2 tasks it depends on
+
+Nx read the output from the cache instead of running the command for 2 out of 3 tasks.
+
+
+C:\Turbovets\turbovets>The system cannot find the path specified.
+
+C:\Turbovets\turbovets>The system cannot find the path specified.
+
+C:\Turbovets\turbovets>The system cannot find the path specified.
+
+C:\Turbovets\turbovets>The system cannot find the path specified.
+
+C:\Turbovets\turbovets>

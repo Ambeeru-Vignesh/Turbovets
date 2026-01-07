@@ -1,0 +1,203 @@
+<div class="task-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="header-title">Task Management</h1>
+      <div class="header-user">
+        <span class="user-info">
+          {{ getCurrentUser()?.firstName }} {{ getCurrentUser()?.lastName }}
+          ({{ getCurrentUser()?.role }})
+        </span>
+        <button (click)="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Filters and Actions -->
+    <div class="filters-section">
+      <div class="filters-row">
+        <!-- Search -->
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSearchChange()"
+          placeholder="Search tasks..."
+          class="filter-input"
+        />
+
+        <!-- Status Filter -->
+        <select
+          [(ngModel)]="statusFilter"
+          (ngModelChange)="onFilterChange()"
+          class="filter-select"
+        >
+          <option value="all">All Statuses</option>
+          <option value="todo">To Do</option>
+          <option value="in_progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+
+        <!-- Category Filter -->
+        <select
+          [(ngModel)]="categoryFilter"
+          (ngModelChange)="onFilterChange()"
+          class="filter-select"
+        >
+          <option value="all">All Categories</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+        </select>
+
+        <!-- Sort -->
+        <select
+          [(ngModel)]="sortBy"
+          (ngModelChange)="onSortChange()"
+          class="filter-select"
+        >
+          <option value="createdAt">Sort by Date</option>
+          <option value="title">Sort by Title</option>
+          <option value="status">Sort by Status</option>
+        </select>
+
+        <button (click)="toggleSortOrder()" class="sort-btn">
+          {{ sortOrder === 'asc' ? '↑' : '↓' }}
+        </button>
+
+        <!-- Create Button -->
+        <button (click)="openCreateForm()" class="create-btn">
+          + New Task
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p style="margin-top: 12px; color: #718096;">Loading tasks...</p>
+      <p style="margin-top: 8px; font-size: 12px; color: #a0aec0;">If this takes too long, check the browser console (F12)</p>
+    </div>
+
+    <!-- Task Lists -->
+    <div *ngIf="!loading" cdkDropListGroup class="tasks-grid">
+      <!-- To Do Column -->
+      <div class="task-column">
+        <h2 class="column-title">To Do</h2>
+        <div
+          cdkDropList
+          id="todo-list"
+          [cdkDropListData]="todoTasks"
+          (cdkDropListDropped)="drop($event)"
+          class="task-list"
+        >
+          <div
+            *ngFor="let task of todoTasks"
+            cdkDrag
+            class="task-card"
+          >
+            <div class="task-header">
+              <h3 class="task-title">{{ task.title }}</h3>
+              <div class="task-actions">
+                <button (click)="openEditForm(task)" class="action-btn edit-btn">Edit</button>
+                <button (click)="deleteTask(task.id)" class="action-btn delete-btn">Delete</button>
+              </div>
+            </div>
+            <p *ngIf="task.description" class="task-description">
+              {{ task.description }}
+            </p>
+            <div class="task-tags">
+              <span [class]="'tag tag-' + (task.category === 'Work' ? 'work' : 'personal')">
+                {{ task.category }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- In Progress Column -->
+      <div class="task-column">
+        <h2 class="column-title">In Progress</h2>
+        <div
+          cdkDropList
+          id="in_progress-list"
+          [cdkDropListData]="inProgressTasks"
+          (cdkDropListDropped)="drop($event)"
+          class="task-list"
+        >
+          <div
+            *ngFor="let task of inProgressTasks"
+            cdkDrag
+            class="task-card"
+          >
+            <div class="task-header">
+              <h3 class="task-title">{{ task.title }}</h3>
+              <div class="task-actions">
+                <button (click)="openEditForm(task)" class="action-btn edit-btn">Edit</button>
+                <button (click)="deleteTask(task.id)" class="action-btn delete-btn">Delete</button>
+              </div>
+            </div>
+            <p *ngIf="task.description" class="task-description">
+              {{ task.description }}
+            </p>
+            <div class="task-tags">
+              <span [class]="'tag tag-' + (task.category === 'Work' ? 'work' : 'personal')">
+                {{ task.category }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Done Column -->
+      <div class="task-column">
+        <h2 class="column-title">Done</h2>
+        <div
+          cdkDropList
+          id="done-list"
+          [cdkDropListData]="doneTasks"
+          (cdkDropListDropped)="drop($event)"
+          class="task-list"
+        >
+          <div
+            *ngFor="let task of doneTasks"
+            cdkDrag
+            class="task-card"
+          >
+            <div class="task-header">
+              <h3 class="task-title">{{ task.title }}</h3>
+              <div class="task-actions">
+                <button (click)="openEditForm(task)" class="action-btn edit-btn">Edit</button>
+                <button (click)="deleteTask(task.id)" class="action-btn delete-btn">Delete</button>
+              </div>
+            </div>
+            <p *ngIf="task.description" class="task-description">
+              {{ task.description }}
+            </p>
+            <div class="task-tags">
+              <span [class]="'tag tag-' + (task.category === 'Work' ? 'work' : 'personal')">
+                {{ task.category }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && tasks.length === 0" class="empty-state">
+      <p>No tasks found. Create your first task!</p>
+    </div>
+    <div *ngIf="!loading && tasks.length > 0 && filteredTasks.length === 0" class="empty-state">
+      <p>No tasks match your current filters. Try adjusting your search or filters.</p>
+    </div>
+  </main>
+
+  <!-- Task Form Modal -->
+  <app-task-form
+    *ngIf="showForm"
+    [task]="editingTask"
+    (saved)="onTaskSaved($event)"
+    (cancelled)="closeForm()"
+  ></app-task-form>
+</div>

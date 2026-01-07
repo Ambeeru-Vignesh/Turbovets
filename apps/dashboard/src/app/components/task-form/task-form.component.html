@@ -1,0 +1,85 @@
+<div class="modal-overlay" (click)="onCancel()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2 class="modal-title">{{ task ? 'Edit Task' : 'Create Task' }}</h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="title" class="form-label">Title *</label>
+        <input
+          id="title"
+          type="text"
+          [(ngModel)]="title"
+          name="title"
+          required
+          class="form-input"
+          [disabled]="loading"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          id="description"
+          [(ngModel)]="description"
+          name="description"
+          rows="3"
+          class="form-textarea"
+          [disabled]="loading"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="status" class="form-label">Status</label>
+        <select
+          id="status"
+          [(ngModel)]="status"
+          name="status"
+          class="form-select"
+          [disabled]="loading"
+        >
+          <option value="todo">To Do</option>
+          <option value="in_progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="category" class="form-label">Category</label>
+        <select
+          id="category"
+          [(ngModel)]="category"
+          name="category"
+          class="form-select"
+          [disabled]="loading"
+        >
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+        </select>
+      </div>
+
+      <div *ngIf="error" class="error-message">
+        {{ error }}
+        <div style="margin-top: 8px; font-size: 12px; color: #9b2c2c;">
+          Note: You can always click Cancel or press Escape to close this form.
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="btn btn-cancel"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          [disabled]="loading"
+          class="btn btn-submit"
+        >
+          {{ loading ? 'Saving...' : task ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
