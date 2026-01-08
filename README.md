@@ -4,8 +4,6 @@
 
 Design and implement a secure Task Management System using role-based access control (RBAC) in a modular NX monorepo. The system must allow users to manage tasks securely, ensuring only authorized users can access and modify data based on their roles and organizational hierarchy.
 
-⏱ **Time Limit:** 8 hours maximum – stop at the timebox.
-
 ---
 
 ## 🗃 Monorepo Structure (NX Workspace)
